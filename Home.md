@@ -31,7 +31,8 @@ For this Assignment model, We take the Encoder-Decoder type of architecture as t
 In the end, we use the **"Non-Maximum Suppression"** Algorithm to produce the final decision. It helps eliminate the unnecessary anchor boxes which are very close by performing the IOU(Intersection over Union) with the one having the highest class probability among them.
 The outputs produced are of size 52x52, 26x26, and 13x13 thus the detections are made at strides of 32, 16, 8 keeping in mind the images of very low resolution, medium resolution, and high resolution respectively.
 
-Also, we were able to integrate the **_Planar RCNN Model_** for predicting the mask and generating 3-D planes. The model was taken from the NVlabs Repo. This network detects the planer regions given a single RGB image and predicts 3D plane parameters together with a segmentation mask for each planar region. A **_Refinet model_** to further refine/optimize the masks of these detected planars is also added.  However, the model has been commented in this assignment code for we couldn't integrate the version with the latest one. The train functionality is also provided which we couldn't bring to the execution stage and henceforth commented too. 
+* Also, we were able to integrate the **_Planar RCNN Model_** for predicting the mask and generating 3-D planes. The model was taken from the NVlabs Repo. This network detects the planer regions given a single RGB image and predicts 3D plane parameters together with a segmentation mask for each planar region. 
+A **_Refinet model_** to further refine/optimize the masks of these detected planars is also added.  However, the model has been commented in this assignment code for we couldn't integrate the version with the latest one. The train functionality is also provided which we couldn't bring to the execution stage and henceforth commented too. 
 
 ## Training 
 We start training by loading the Yolo Ultralytics weights for the Yolo decoder layers and Midas weights for the Midas decoder layers. The dataloader loads the input images and targets which are Yolo class labels and Midas greyscale ground truth. It modifies our input by resizing and applying padding to the image and accordingly shifting the center of the bounding box in the Yolo labels and resizes and pads Midas ground truth too.
@@ -44,6 +45,7 @@ We then start training the Midas branch by freezing the Yolo layers and the enco
 
 In the end, we run a basic inference to see the Yolo outputs, and also to see the depth images. We did not add augmentations while training either of the branches and could achieve good results.
 
+### Planar RCNN
 Not Done- Freeze the encoder, Yolo decoder, and Midas decoder. Enable only planarcnn decoder Use previous weights as a starting point. Train for xx epochs, check what the loss is. And finally, Unfreeze all layers, run the whole model with all losses adding up.
 
 
